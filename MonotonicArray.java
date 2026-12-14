@@ -1,30 +1,39 @@
-import java.util.*;
 
 public class MonotonicArray {
 
-    public boolean isMonotonic(int[] nums) {
-        boolean inc = true;
-        boolean dec = true;
+    public static boolean isMonotonic(int[] nums) {
+        int first = nums[0];
+        int last = nums[nums.length - 1];
 
-        for(int i = 0; i < nums.length - 1; i++){
-            if(nums[i] < nums[i+1]){
-                dec = false;   
+        if (first <= last) {
+            for (int i = 1; i < nums.length; i++) {
+                if (first <= nums[i]) {
+                    first = nums[i];
+                    continue;
+                } else {
+                    return false;
+                }
             }
-            if(nums[i] > nums[i+1]){
-                inc = false; 
+        } 
+        else if (last <= first) {
+            for (int i = 1; i < nums.length; i++) {
+                if (first >= nums[i]) {
+                    first = nums[i];
+                    continue;
+                } else {
+                    return false;
+                }
             }
         }
 
-        return inc || dec;
+        return true;
     }
 
-    public static void main(String args[]){
-        int nums[] = {1,2,2,3};
+    public static void main(String[] args) {
+        int[] nums = {1, 2, 2, 3};
 
-        MonotonicArray obj = new MonotonicArray();
+        boolean result = isMonotonic(nums);
 
-        boolean result = obj.isMonotonic(nums);
-
-        System.out.println("Is Monotonic: " + result);
+        System.out.println(result);
     }
 }
