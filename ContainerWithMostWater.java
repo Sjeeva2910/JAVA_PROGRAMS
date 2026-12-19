@@ -1,44 +1,29 @@
 public class ContainerWithMostWater {
-
     public int maxArea(int[] height) {
-
-        int left = 0;
-
-        int right = height.length - 1;
-
-        int maxWater = Integer.MIN_VALUE;
-
-        while (left < right) {
-
-            int height1 = Math.min(height[left], height[right]);
-
-            int width = right - left;
-
-            int water = height1 * width;
-
-            if (water > maxWater) {
-                maxWater = water;
+        int left=0;
+        int right=height.length-1;
+        int watercontaining=Integer.MIN_VALUE;
+        for(int i=0;i<height.length;i++){
+            int heights=Math.min(height[left],height[right]);
+            int widthchecking=right-left;
+            int width=heights*widthchecking;
+            if(width>watercontaining){
+                watercontaining=width;
             }
-
-            if (height[left] < height[right]) {
+            if(height[left]<height[right]){
                 left++;
-            } 
-            else {
-                right--;
             }
+            else{
+                right--;
+            }                        
         }
-
-        return maxWater;
+        return watercontaining;
     }
 
     public static void main(String[] args) {
-
-        int[] height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
-
         ContainerWithMostWater obj = new ContainerWithMostWater();
-
+        int height[] = {1,8,6,2,5,4,8,3,7};
         int result = obj.maxArea(height);
-
-        System.out.println("Maximum Water: " + result);
+        System.out.println(result);
     }
 }
