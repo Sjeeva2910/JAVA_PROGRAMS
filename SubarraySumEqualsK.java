@@ -1,13 +1,9 @@
-import java.util.*;
+class SubarraySumEqualsK {
 
-public class SubarraySumEqualsK {
-
-    public static int subarraySum(int[] nums, int k) {
-
+    public int subarraySum(int[] nums, int k) {
         int count = 0;
 
         for (int i = 0; i < nums.length; i++) {
-
             int sum = 0;
 
             for (int j = i; j < nums.length; j++) {
@@ -25,18 +21,13 @@ public class SubarraySumEqualsK {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        SubarraySumEqualsK obj = new SubarraySumEqualsK();
 
-        int n = sc.nextInt();
+        int nums[] = {1, 1, 1};
+        int k = 2;
 
-        int[] nums = new int[n];
+        int result = obj.subarraySum(nums, k);
 
-        for (int i = 0; i < n; i++) {
-            nums[i] = sc.nextInt();
-        }
-
-        int k = sc.nextInt();
-
-        System.out.println(subarraySum(nums, k));
+        System.out.println(result);
     }
 }
