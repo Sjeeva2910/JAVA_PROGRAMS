@@ -1,18 +1,17 @@
+import java.util.Arrays;
+
 public class RotateArray {
 
-    public static void rotate(int[] nums, int k) {
-
+    public void rotate(int[] nums, int k) {
         k = k % nums.length;
 
-        reverseArray(nums, 0, nums.length - 1);
-        reverseArray(nums, 0, k - 1);
-        reverseArray(nums, k, nums.length - 1);
+        reverse(nums, 0, nums.length - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, nums.length - 1);
     }
 
-    public static void reverseArray(int[] nums, int start, int end) {
-
+    public void reverse(int[] nums, int start, int end) {
         while (start < end) {
-
             int temp = nums[start];
             nums[start] = nums[end];
             nums[end] = temp;
@@ -23,14 +22,13 @@ public class RotateArray {
     }
 
     public static void main(String[] args) {
+        RotateArray obj = new RotateArray();
 
         int[] nums = {1, 2, 3, 4, 5, 6, 7};
-        int k = 3;
+        int k = 2;
 
-        rotate(nums, k);
+        obj.rotate(nums, k);
 
-        for (int num : nums) {
-            System.out.print(num + " ");
-        }
+        System.out.println(Arrays.toString(nums));
     }
 }
